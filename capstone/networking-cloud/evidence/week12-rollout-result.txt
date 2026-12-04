@@ -1,0 +1,94 @@
+Rollout verification: 2026-12-04T22:23:21+00:00
+deployment "web" successfully rolled out
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+db            1/1     1            1           57d
+db-exporter   1/1     1            1           29d
+web           3/3     3            3           57d
+NAME                   READY   STATUS    RESTARTS   AGE   IP            NODE    NOMINATED NODE   READINESS GATES
+web-6fd95444b5-cb2sg   1/1     Running   0          53s   10.42.0.127   roony   <none>           <none>
+web-6fd95444b5-hbkvm   1/1     Running   0          76s   10.42.0.125   roony   <none>           <none>
+web-6fd95444b5-jjgrq   1/1     Running   0          64s   10.42.0.126   roony   <none>           <none>
+NAME                                          REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/web-hpa   Deployment/web   cpu: 244%/50%   1         3         3          109m
+
+NAME                                 MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/web-pdb   1               N/A               2                     109m
+docker.io/library/week-4-web:v3
+deployment.apps/web 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+4         <none>
+5         <none>
+6         <none>
+
+LAST SEEN   TYPE      REASON              OBJECT                            MESSAGE
+5m57s       Normal    SuccessfulRescale   horizontalpodautoscaler/web-hpa   New size: 3; reason: cpu resource utilization (percentage of request) above target
+8m27s       Normal    SuccessfulRescale   horizontalpodautoscaler/web-hpa   New size: 2; reason: All metrics below target
+76s         Normal    ScalingReplicaSet   deployment/web                    Scaled down replica set web-7b876d4578 from 3 to 2
+64s         Normal    ScalingReplicaSet   deployment/web                    Scaled down replica set web-7b876d4578 from 2 to 1
+58m         Normal    SuccessfulRescale   horizontalpodautoscaler/web-hpa   New size: 1; reason: All metrics below target
+58m         Normal    SuccessfulDelete    replicaset/web-7b876d4578         Deleted pod: web-7b876d4578-tn5nf
+58m         Normal    Killing             pod/web-7b876d4578-tn5nf          Stopping container web
+58m         Warning   Unhealthy           pod/web-7b876d4578-tn5nf          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+43m         Normal    ScalingReplicaSet   deployment/web                    Scaled up replica set web-7b876d4578 from 1 to 3
+43m         Normal    SuccessfulCreate    replicaset/web-7b876d4578         Created pod: web-7b876d4578-mfcwv
+43m         Normal    SuccessfulCreate    replicaset/web-7b876d4578         Created pod: web-7b876d4578-ds8ht
+43m         Normal    Scheduled           pod/web-7b876d4578-ds8ht          Successfully assigned default/web-7b876d4578-ds8ht to roony
+43m         Normal    Scheduled           pod/web-7b876d4578-mfcwv          Successfully assigned default/web-7b876d4578-mfcwv to roony
+43m         Normal    Pulled              pod/web-7b876d4578-mfcwv          Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+43m         Normal    Created             pod/web-7b876d4578-ds8ht          Container created
+43m         Normal    Started             pod/web-7b876d4578-mfcwv          Container started
+43m         Normal    Created             pod/web-7b876d4578-mfcwv          Container created
+43m         Normal    Started             pod/web-7b876d4578-ds8ht          Container started
+43m         Normal    Pulled              pod/web-7b876d4578-ds8ht          Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+8m27s       Normal    SuccessfulDelete    replicaset/web-7b876d4578         Deleted pod: web-7b876d4578-ds8ht
+8m27s       Normal    Killing             pod/web-7b876d4578-ds8ht          Stopping container web
+7m58s       Warning   Unhealthy           pod/web-7b876d4578-ds8ht          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+5m57s       Normal    ScalingReplicaSet   deployment/web                    Scaled up replica set web-7b876d4578 from 2 to 3
+5m57s       Normal    SuccessfulCreate    replicaset/web-7b876d4578         Created pod: web-7b876d4578-tp4gc
+5m57s       Normal    Scheduled           pod/web-7b876d4578-tp4gc          Successfully assigned default/web-7b876d4578-tp4gc to roony
+5m56s       Normal    Pulled              pod/web-7b876d4578-tp4gc          Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+5m56s       Normal    Started             pod/web-7b876d4578-tp4gc          Container started
+5m56s       Normal    Created             pod/web-7b876d4578-tp4gc          Container created
+5m36s       Normal    Scheduled           pod/web-7b876d4578-d8fd5          Successfully assigned default/web-7b876d4578-d8fd5 to roony
+5m37s       Normal    Killing             pod/web-7b876d4578-6cmsp          Stopping container web
+5m37s       Normal    SuccessfulCreate    replicaset/web-7b876d4578         Created pod: web-7b876d4578-d8fd5
+5m7s        Warning   Unhealthy           pod/web-7b876d4578-6cmsp          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+5m36s       Normal    Pulled              pod/web-7b876d4578-d8fd5          Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+5m36s       Normal    Started             pod/web-7b876d4578-d8fd5          Container started
+5m36s       Normal    Created             pod/web-7b876d4578-d8fd5          Container created
+76s         Normal    Scheduled           pod/web-6fd95444b5-hbkvm          Successfully assigned default/web-6fd95444b5-hbkvm to roony
+76s         Normal    SuccessfulDelete    replicaset/web-7b876d4578         Deleted pod: web-7b876d4578-d8fd5
+76s         Normal    ScalingReplicaSet   deployment/web                    Scaled up replica set web-6fd95444b5 from 0 to 1
+76s         Normal    SuccessfulCreate    replicaset/web-6fd95444b5         Created pod: web-6fd95444b5-hbkvm
+76s         Normal    Killing             pod/web-7b876d4578-d8fd5          Stopping container web
+75s         Normal    Created             pod/web-6fd95444b5-hbkvm          Container created
+75s         Normal    Pulled              pod/web-6fd95444b5-hbkvm          Container image "docker.io/library/week-4-web:v3" already present on machine and can be accessed by the pod
+75s         Normal    Started             pod/web-6fd95444b5-hbkvm          Container started
+55s         Warning   Unhealthy           pod/web-7b876d4578-d8fd5          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+64s         Normal    Started             pod/web-6fd95444b5-jjgrq          Container started
+64s         Normal    SuccessfulCreate    replicaset/web-6fd95444b5         Created pod: web-6fd95444b5-jjgrq
+64s         Normal    Pulled              pod/web-6fd95444b5-jjgrq          Container image "docker.io/library/week-4-web:v3" already present on machine and can be accessed by the pod
+64s         Normal    Killing             pod/web-7b876d4578-tp4gc          Stopping container web
+64s         Normal    Scheduled           pod/web-6fd95444b5-jjgrq          Successfully assigned default/web-6fd95444b5-jjgrq to roony
+64s         Normal    SuccessfulDelete    replicaset/web-7b876d4578         Deleted pod: web-7b876d4578-tp4gc
+64s         Normal    ScalingReplicaSet   deployment/web                    Scaled up replica set web-6fd95444b5 from 1 to 2
+64s         Normal    Created             pod/web-6fd95444b5-jjgrq          Container created
+36s         Warning   Unhealthy           pod/web-7b876d4578-tp4gc          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+53s         Normal    SuccessfulCreate    replicaset/web-6fd95444b5         Created pod: web-6fd95444b5-cb2sg
+53s         Normal    Started             pod/web-6fd95444b5-cb2sg          Container started
+53s         Normal    Created             pod/web-6fd95444b5-cb2sg          Container created
+53s         Normal    Pulled              pod/web-6fd95444b5-cb2sg          Container image "docker.io/library/week-4-web:v3" already present on machine and can be accessed by the pod
+53s         Normal    Killing             pod/web-7b876d4578-mfcwv          Stopping container web
+53s         Normal    Scheduled           pod/web-6fd95444b5-cb2sg          Successfully assigned default/web-6fd95444b5-cb2sg to roony
+53s         Normal    SuccessfulDelete    replicaset/web-7b876d4578         Deleted pod: web-7b876d4578-mfcwv
+53s         Normal    ScalingReplicaSet   deployment/web                    Scaled down replica set web-7b876d4578 from 1 to 0
+53s         Normal    ScalingReplicaSet   deployment/web                    Scaled up replica set web-6fd95444b5 from 2 to 3
+28s         Warning   Unhealthy           pod/web-7b876d4578-mfcwv          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+NAME                           CPU(cores)   MEMORY(bytes)   
+db-68dc786d-6n2xn              231m         33Mi            
+db-exporter-5bd684db7b-6872b   1m           14Mi            
+web-6fd95444b5-cb2sg           124m         24Mi            
+web-6fd95444b5-hbkvm           121m         31Mi            
+web-6fd95444b5-jjgrq           122m         26Mi            

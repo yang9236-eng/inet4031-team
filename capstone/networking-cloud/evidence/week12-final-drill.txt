@@ -1,0 +1,43 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 99001   55.000281/s
+    checks_succeeded...: 100.00% 99001 out of 99001
+    checks_failed......: 0.00%   0 out of 99001
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=9.87ms  min=6.58ms med=8.09ms max=261.12ms p(90)=12.73ms p(95)=17.49ms
+      { expected_response:true }...: avg=9.87ms  min=6.58ms med=8.09ms max=261.12ms p(90)=12.73ms p(95)=17.49ms
+    http_req_failed................: 0.00%  0 out of 99001
+    http_reqs......................: 99001  55.000281/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+    iteration_duration.............: avg=10.27ms min=6.94ms med=8.46ms max=262.57ms p(90)=13.25ms p(95)=18.13ms
+    iterations.....................: 99001  55.000281/s
+    vus............................: 1      min=0          max=3 
+    vus_max........................: 20     min=20         max=20
+
+    NETWORK
+    data_received..................: 368 MB 204 kB/s
+    data_sent......................: 7.2 MB 4.0 kB/s
+
+
+
+week12-final-drill: p50 8 ms | p95 17 ms | 55.0 requests/s | 0.0% failed | 4 KB per response
+Thresholds: all passed.

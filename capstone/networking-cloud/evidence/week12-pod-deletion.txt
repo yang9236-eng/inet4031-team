@@ -1,0 +1,27 @@
+Pod deletion started: 2026-12-04T22:17:44+00:00
+Deleting pod: web-7b876d4578-6cmsp
+NAME                   READY   STATUS    RESTARTS       AGE
+web-7b876d4578-6cmsp   1/1     Running   3 (149m ago)   22d
+web-7b876d4578-mfcwv   1/1     Running   0              37m
+web-7b876d4578-tp4gc   1/1     Running   0              20s
+pod "web-7b876d4578-6cmsp" deleted from default namespace
+Pod deletion completed: 2026-12-04T22:18:15+00:00
+Recovery verified: 2026-12-04T22:19:06+00:00
+NAME                   READY   STATUS    RESTARTS   AGE
+web-7b876d4578-d8fd5   1/1     Running   0          82s
+web-7b876d4578-mfcwv   1/1     Running   0          39m
+web-7b876d4578-tp4gc   1/1     Running   0          102s
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+db            1/1     1            1           57d
+db-exporter   1/1     1            1           29d
+web           3/3     3            3           57d
+Name:           web-pdb
+Namespace:      default
+Min available:  1
+Selector:       app=web
+Status:
+    Allowed disruptions:  2
+    Current:              3
+    Desired:              1
+    Total:                3
+Events:                   <none>
