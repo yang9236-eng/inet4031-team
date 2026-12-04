@@ -1,4 +1,7 @@
 resource "kubernetes_deployment_v1" "web" {
+  lifecycle {
+    ignore_changes = [spec[0].replicas]
+  }
   metadata {
     name   = "web"
     labels = { app = "web" }
@@ -6,7 +9,14 @@ resource "kubernetes_deployment_v1" "web" {
 
   spec {
     replicas = 1
+    strategy {
+      type = "RollingUpdate"
 
+      rolling_update {
+        max_unavailable = "1"
+        max_surge       = "0"
+      }
+    }
     selector {
       match_labels = { app = "web" }
     }
