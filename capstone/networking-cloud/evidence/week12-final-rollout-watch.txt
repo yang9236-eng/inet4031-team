@@ -1,0 +1,60 @@
+NAME                   READY   STATUS    RESTARTS       AGE
+web-7b876d4578-6cmsp   1/1     Running   3 (149m ago)   22d
+web-7b876d4578-mfcwv   1/1     Running   0              37m
+web-7b876d4578-tp4gc   0/1     Pending   0              0s
+web-7b876d4578-tp4gc   0/1     Pending   0              0s
+web-7b876d4578-tp4gc   0/1     ContainerCreating   0              0s
+web-7b876d4578-tp4gc   0/1     ContainerCreating   0              1s
+web-7b876d4578-tp4gc   0/1     Running             0              1s
+web-7b876d4578-tp4gc   1/1     Running             0              11s
+web-7b876d4578-6cmsp   1/1     Terminating         3 (149m ago)   22d
+web-7b876d4578-d8fd5   0/1     Pending             0              0s
+web-7b876d4578-d8fd5   0/1     Pending             0              0s
+web-7b876d4578-6cmsp   1/1     Terminating         3 (149m ago)   22d
+web-7b876d4578-d8fd5   0/1     ContainerCreating   0              0s
+web-7b876d4578-d8fd5   0/1     ContainerCreating   0              1s
+web-7b876d4578-d8fd5   0/1     Running             0              1s
+web-7b876d4578-d8fd5   1/1     Running             0              12s
+web-7b876d4578-6cmsp   0/1     Error               3 (150m ago)   22d
+web-7b876d4578-6cmsp   0/1     Error               3 (150m ago)   22d
+web-7b876d4578-6cmsp   0/1     Error               3 (150m ago)   22d
+web-7b876d4578-d8fd5   1/1     Terminating         0              4m21s
+web-7b876d4578-d8fd5   1/1     Terminating         0              4m21s
+web-6fd95444b5-hbkvm   0/1     Pending             0              0s
+web-6fd95444b5-hbkvm   0/1     Pending             0              0s
+web-6fd95444b5-hbkvm   0/1     ContainerCreating   0              0s
+web-6fd95444b5-hbkvm   0/1     ContainerCreating   0              1s
+web-6fd95444b5-hbkvm   0/1     Running             0              1s
+web-6fd95444b5-hbkvm   1/1     Running             0              12s
+web-7b876d4578-tp4gc   1/1     Terminating         0              4m53s
+web-6fd95444b5-jjgrq   0/1     Pending             0              0s
+web-7b876d4578-tp4gc   1/1     Terminating         0              4m53s
+web-6fd95444b5-jjgrq   0/1     Pending             0              0s
+web-6fd95444b5-jjgrq   0/1     ContainerCreating   0              0s
+web-6fd95444b5-jjgrq   0/1     ContainerCreating   0              0s
+web-6fd95444b5-jjgrq   0/1     Running             0              0s
+web-6fd95444b5-jjgrq   1/1     Running             0              11s
+web-7b876d4578-mfcwv   1/1     Terminating         0              42m
+web-7b876d4578-mfcwv   1/1     Terminating         0              42m
+web-6fd95444b5-cb2sg   0/1     Pending             0              0s
+web-6fd95444b5-cb2sg   0/1     Pending             0              0s
+web-6fd95444b5-cb2sg   0/1     ContainerCreating   0              0s
+web-6fd95444b5-cb2sg   0/1     ContainerCreating   0              0s
+web-6fd95444b5-cb2sg   0/1     Running             0              0s
+web-7b876d4578-d8fd5   0/1     Error               0              4m51s
+web-7b876d4578-d8fd5   0/1     Error               0              4m52s
+web-7b876d4578-d8fd5   0/1     Error               0              4m52s
+web-6fd95444b5-cb2sg   1/1     Running             0              11s
+web-6fd95444b5-cb2sg   1/1     Running             0              11s
+web-7b876d4578-tp4gc   0/1     Error               0              5m23s
+web-7b876d4578-tp4gc   0/1     Error               0              5m24s
+web-7b876d4578-tp4gc   0/1     Error               0              5m24s
+web-7b876d4578-mfcwv   0/1     Error               0              43m
+web-7b876d4578-mfcwv   0/1     Error               0              43m
+web-7b876d4578-mfcwv   0/1     Error               0              43m
+web-6fd95444b5-hbkvm   1/1     Terminating         0              30m
+web-6fd95444b5-hbkvm   1/1     Terminating         0              30m
+web-6fd95444b5-hbkvm   0/1     Error               0              30m
+web-6fd95444b5-hbkvm   0/1     Error               0              30m
+web-6fd95444b5-hbkvm   0/1     Error               0              30m
+web-6fd95444b5-hbkvm   0/1     Error               0              30m

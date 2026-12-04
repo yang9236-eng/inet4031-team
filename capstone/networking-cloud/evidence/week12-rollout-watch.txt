@@ -1,0 +1,25 @@
+NAME                   READY   STATUS    RESTARTS      AGE
+web-7b876d4578-6cmsp   1/1     Running   3 (71m ago)   22d
+web-7b876d4578-tn5nf   0/1     Pending   0             0s
+web-7b876d4578-tn5nf   0/1     Pending   0             0s
+web-7b876d4578-tn5nf   0/1     ContainerCreating   0             0s
+web-7b876d4578-tn5nf   0/1     ContainerCreating   0             1s
+web-7b876d4578-tn5nf   0/1     Running             0             1s
+web-7b876d4578-tn5nf   1/1     Running             0             12s
+web-7b876d4578-gzpkt   0/1     Pending             0             0s
+web-7b876d4578-gzpkt   0/1     Pending             0             0s
+web-7b876d4578-gzpkt   0/1     ContainerCreating   0             0s
+web-7b876d4578-gzpkt   0/1     ContainerCreating   0             1s
+web-7b876d4578-gzpkt   0/1     Running             0             1s
+web-7b876d4578-gzpkt   1/1     Running             0             12s
+web-7b876d4578-gzpkt   1/1     Running             0             12s
+web-7b876d4578-gzpkt   1/1     Terminating         0             20m
+web-7b876d4578-gzpkt   1/1     Terminating         0             20m
+web-7b876d4578-gzpkt   0/1     Error               0             20m
+web-7b876d4578-gzpkt   0/1     Error               0             20m
+web-7b876d4578-gzpkt   0/1     Error               0             20m
+web-7b876d4578-tn5nf   1/1     Terminating         0             25m
+web-7b876d4578-tn5nf   1/1     Terminating         0             25m
+web-7b876d4578-tn5nf   0/1     Error               0             25m
+web-7b876d4578-tn5nf   0/1     Error               0             25m
+web-7b876d4578-tn5nf   0/1     Error               0             25m
