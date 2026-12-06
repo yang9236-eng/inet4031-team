@@ -1,0 +1,55 @@
+2026-12-06T18:46:28+00:00
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-11-04T23:19:08Z"
+    generation: 1
+    name: db-clients
+    namespace: default
+    resourceVersion: "10110"
+    uid: f8265de5-0be6-4f92-accd-3571cd5751b2
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: web
+      - podSelector:
+          matchLabels:
+            app: db-exporter
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: db
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+db            ClusterIP   10.43.157.126   <none>        5432/TCP   59d
+db-exporter   ClusterIP   10.43.200.89    <none>        9187/TCP   31d
+kubernetes    ClusterIP   10.43.0.1       <none>        443/TCP    64d
+web           ClusterIP   10.43.229.24    <none>        8080/TCP   59d
+NAME                           READY   STATUS    RESTARTS      AGE   IP            NODE    NOMINATED NODE   READINESS GATES   LABELS
+db-68dc786d-6n2xn              1/1     Running   3 (64s ago)   24d   10.42.0.128   roony   <none>           <none>            app=db,pod-template-hash=68dc786d
+db-exporter-5bd684db7b-6872b   1/1     Running   4 (64s ago)   31d   10.42.0.133   roony   <none>           <none>            app=db-exporter,pod-template-hash=5bd684db7b
+web-6fd95444b5-cb2sg           1/1     Running   2 (76s ago)   44h   10.42.0.131   roony   <none>           <none>            app=web,pod-template-hash=6fd95444b5
+NAME                ADDRESSTYPE   PORTS   ENDPOINTS     AGE
+db-exporter-tpfw4   IPv4          9187    10.42.0.133   31d
+db-fq6hk            IPv4          5432    10.42.0.128   59d
+kubernetes          IPv4          6443    10.0.2.15     64d
+web-zggll           IPv4          5000    10.42.0.131   59d
+               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       1.4Gi       245Mi        18Mi       1.9Gi       1.9Gi
+Swap:          3.8Gi          0B       3.8Gi
+NAME                           CPU(cores)   MEMORY(bytes)   
+db-68dc786d-6n2xn              7m           83Mi            
+db-exporter-5bd684db7b-6872b   1m           22Mi            
+web-6fd95444b5-cb2sg           5m           23Mi            
+NAME    CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+roony   106m         5%       2741Mi          80%         
