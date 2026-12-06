@@ -47,9 +47,9 @@ web-zggll           IPv4          5000    10.42.0.131   59d
                total        used        free      shared  buff/cache   available
 Mem:           3.3Gi       1.4Gi       245Mi        18Mi       1.9Gi       1.9Gi
 Swap:          3.8Gi          0B       3.8Gi
-NAME                           CPU(cores)   MEMORY(bytes)   
-db-68dc786d-6n2xn              7m           83Mi            
-db-exporter-5bd684db7b-6872b   1m           22Mi            
-web-6fd95444b5-cb2sg           5m           23Mi            
-NAME    CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
-roony   106m         5%       2741Mi          80%         
+NAME                           CPU(cores)   MEMORY(bytes)
+db-68dc786d-6n2xn              7m           83Mi
+db-exporter-5bd684db7b-6872b   1m           22Mi
+web-6fd95444b5-cb2sg           5m           23Mi
+NAME    CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+roony   106m         5%       2741Mi          80%

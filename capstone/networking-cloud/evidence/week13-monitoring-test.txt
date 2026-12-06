@@ -1,0 +1,4 @@
+2026-12-06T18:55:08+00:00
+=== Monitoring namespace to web ===
+{"status":"ok"}
+Exit code: 0

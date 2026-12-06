@@ -1,0 +1,110 @@
+2026-12-06T18:54:05+00:00
+9e9873c Merge pull request #25 from yang9236-eng/capstone-networking-week13
+4487395 Week 13: Add web ingress NetworkPolicy and baseline evidence
+f89620c Merge pull request #24 from yang9236-eng/capstone-networking-week12-evidence
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-11-04T23:19:08Z"
+    generation: 1
+    name: db-clients
+    namespace: default
+    resourceVersion: "10110"
+    uid: f8265de5-0be6-4f92-accd-3571cd5751b2
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: web
+      - podSelector:
+          matchLabels:
+            app: db-exporter
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: db
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-06T18:52:04Z"
+    generation: 1
+    name: web-clients
+    namespace: default
+    resourceVersion: "21626"
+    uid: 9055eacc-fc5c-4481-808e-436d411ccc83
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            access: web-client
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring
+      ports:
+      - port: 5000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: web
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""
+Name:         web-clients
+Namespace:    default
+Created on:   2026-12-06 18:52:04 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=web
+  Allowing ingress traffic:
+    To Port: 5000/TCP
+    From:
+      PodSelector: access=web-client
+    From:
+      NamespaceSelector: kubernetes.io/metadata.name=monitoring
+  Not affecting egress traffic
+  Policy Types: Ingress
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+db            ClusterIP   10.43.157.126   <none>        5432/TCP   59d
+db-exporter   ClusterIP   10.43.200.89    <none>        9187/TCP   31d
+kubernetes    ClusterIP   10.43.0.1       <none>        443/TCP    64d
+web           ClusterIP   10.43.229.24    <none>        8080/TCP   59d
+NAME                ADDRESSTYPE   PORTS   ENDPOINTS     AGE
+db-exporter-tpfw4   IPv4          9187    10.42.0.133   31d
+db-fq6hk            IPv4          5432    10.42.0.128   59d
+kubernetes          IPv4          6443    10.0.2.15     64d
+web-zggll           IPv4          5000    10.42.0.131   59d
+NAME                           READY   STATUS    RESTARTS        AGE     IP            NODE    NOMINATED NODE   READINESS GATES   LABELS
+authorized-debug               1/1     Running   0               5m38s   10.42.0.139   roony   <none>           <none>            access=web-client,app=authorized-debug
+db-68dc786d-6n2xn              1/1     Running   3 (8m41s ago)   24d     10.42.0.128   roony   <none>           <none>            app=db,pod-template-hash=68dc786d
+db-exporter-5bd684db7b-6872b   1/1     Running   4 (8m41s ago)   31d     10.42.0.133   roony   <none>           <none>            app=db-exporter,pod-template-hash=5bd684db7b
+network-debug                  1/1     Running   0               7m32s   10.42.0.138   roony   <none>           <none>            app=network-debug
+web-6fd95444b5-cb2sg           1/1     Running   2 (8m53s ago)   44h     10.42.0.131   roony   <none>           <none>            app=web,pod-template-hash=6fd95444b5
+NAME                                             READY   STATUS    RESTARTS         AGE
+prometheus-kube-state-metrics-86f6b846bf-ppzzr   1/1     Running   8 (8m41s ago)    51d
+prometheus-prometheus-node-exporter-6cb9d        1/1     Running   8 (8m41s ago)    51d
+prometheus-server-6944b769c9-xdjdw               2/2     Running   12 (8m41s ago)   45d
+NAME                                          REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/web-hpa   Deployment/web   cpu: 24%/50%   1         3         1          46h
+
+NAME                                 MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/web-pdb   1               N/A               0                     46h
+               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       1.3Gi       282Mi        21Mi       1.9Gi       2.0Gi
+Swap:          3.8Gi       8.0Ki       3.8Gi
+NAME                           CPU(cores)   MEMORY(bytes)
+authorized-debug               0m           0Mi
+db-68dc786d-6n2xn              7m           86Mi
+db-exporter-5bd684db7b-6872b   1m           7Mi
+network-debug                  0m           0Mi
+web-6fd95444b5-cb2sg           5m           31Mi

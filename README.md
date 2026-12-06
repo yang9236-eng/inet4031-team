@@ -53,3 +53,65 @@ repo, you write it yourself as part of the lab.
 ## Full Instructions
 
 The complete step-by-step lab, including exact Docker Compose configuration, validation commands, and discussion questions, is in this repo's Wiki tab. This README is a reference, not a substitute.
+
+---
+
+# Final Capstone: Networking and Cloud Infrastructure
+
+## Project Overview
+
+The Harborlight Logistics status tracker runs on a
+single-node k3s cluster hosted on an Ubuntu VirtualBox VM.
+
+The final implementation includes:
+
+- CPU-based horizontal pod autoscaling.
+- PodDisruptionBudget for voluntary disruptions.
+- Controlled rolling image deployments.
+- NetworkPolicy-based traffic restrictions.
+- Prometheus monitoring.
+- Automated database backups.
+- GitHub deployment validation.
+- k6 performance and availability testing.
+
+## How to Run This
+
+For a fresh environment, follow the rebuild instructions
+in the capstone runbook and the Week 7-9 READMEs.
+
+For an existing configured environment:
+
+    ./week-7/deploy.sh
+    kubectl get nodes
+    kubectl get deployments
+    kubectl get hpa,pdb
+    kubectl get networkpolicy
+
+Verify application health:
+
+    WEB_IP=$(kubectl get svc web -o jsonpath='{.spec.clusterIP}')
+    curl "http://$WEB_IP:8080/health"
+
+Run the network regression test:
+
+    bash week-10/run-k6.sh \
+      capstone/networking-cloud/k6/network-regression.js regression
+
+## Final Results
+
+- Baseline throughput: 18.07 requests/sec.
+- Sustained drill throughput: 55 requests/sec.
+- Throughput improvement: approximately 3.04 times.
+- Availability drill: 99,001 requests with zero failures.
+- Automatic scaling: one to three web replicas.
+- Unauthorized web pod traffic successfully restricted.
+- Additional configured memory within the 768 MiB budget.
+
+## Capstone Documentation
+
+- [Architecture](capstone/networking-cloud/ARCHITECTURE.md)
+- [Runbook](capstone/networking-cloud/RUNBOOK.md)
+- [Tool Versions](capstone/networking-cloud/TOOL-VERSIONS.txt)
+- [Week 12 Results](capstone/networking-cloud/WEEK12-RESULTS.md)
+- [Final QA Report](docs/qa-report-final.md)
+- [Test Evidence](capstone/networking-cloud/evidence/)

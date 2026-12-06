@@ -1,0 +1,15 @@
+2026-12-06T18:55:18+00:00
+pod "network-debug" deleted from default namespace
+pod "authorized-debug" deleted from default namespace
+pod "monitoring-debug" deleted from monitoring namespace
+NAME                           READY   STATUS    RESTARTS      AGE
+db-68dc786d-6n2xn              1/1     Running   3 (10m ago)   24d
+db-exporter-5bd684db7b-6872b   1/1     Running   4 (10m ago)   31d
+web-6fd95444b5-cb2sg           1/1     Running   2 (11m ago)   44h
+NAME                                             READY   STATUS    RESTARTS       AGE
+prometheus-kube-state-metrics-86f6b846bf-ppzzr   1/1     Running   8 (10m ago)    51d
+prometheus-prometheus-node-exporter-6cb9d        1/1     Running   8 (10m ago)    51d
+prometheus-server-6944b769c9-xdjdw               2/2     Running   12 (10m ago)   45d
+               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       1.3Gi       282Mi        21Mi       1.9Gi       2.0Gi
+Swap:          3.8Gi       8.0Ki       3.8Gi
