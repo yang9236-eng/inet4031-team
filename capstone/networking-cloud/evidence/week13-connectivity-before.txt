@@ -1,0 +1,63 @@
+2026-12-06T18:46:46+00:00
+=== Web DNS lookup ===
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+** server can't find web.svc.cluster.local: NXDOMAIN
+
+Name:	web.default.svc.cluster.local
+Address: 10.43.229.24
+
+** server can't find web.svc.cluster.local: NXDOMAIN
+
+** server can't find web.cluster.local: NXDOMAIN
+
+
+** server can't find web.cluster.local: NXDOMAIN
+
+command terminated with exit code 1
+=== Database DNS lookup ===
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Name:	db.default.svc.cluster.local
+Address: 10.43.157.126
+
+** server can't find db.svc.cluster.local: NXDOMAIN
+
+
+** server can't find db.cluster.local: NXDOMAIN
+
+** server can't find db.cluster.local: NXDOMAIN
+
+** server can't find db.svc.cluster.local: NXDOMAIN
+
+command terminated with exit code 1
+=== Debug pod to web ===
+{"status":"ok"}
+=== Debug pod to database ===
+command terminated with exit code 1
+=== Authorized web pod to database ===
+Database connection successful
+2026-12-06T18:48:23+00:00
+=== Web DNS ===
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+
+Name:	web.default.svc.cluster.local
+Address: 10.43.229.24
+
+=== Database DNS ===
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+
+Name:	db.default.svc.cluster.local
+Address: 10.43.157.126
+
+=== Unauthorized database connection ===
+Exit code: 1
+2026-12-06T18:48:38+00:00
+=== Authorized client to web before policy ===
+{"status":"ok"}
