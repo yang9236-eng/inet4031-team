@@ -1,0 +1,41 @@
+2026-12-06T19:03:53+00:00
+=== Operating System ===
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+=== Kernel ===
+7.0.0-38-generic
+=== Kubernetes ===
+Client Version: v1.35.5
+Kustomize Version: v5.7.1
+Server Version: v1.36.5+k3s1
+=== k3s ===
+k3s version v1.36.5+k3s1 (3dd98cc5)
+go version go1.26.8
+=== OpenTofu ===
+OpenTofu v1.13.1
+on linux_amd64
+=== Helm ===
+version.BuildInfo{Version:"v4.3.1", GitCommit:"c0d08d0d6d9424d4a14febb5e8a3e51b0dd00dff", GitTreeState:"clean", GoVersion:"go1.27.2", KubeClientVersion:"v1.37"}
+=== Docker ===
+Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+=== Git ===
+git version 2.53.0
+=== GitHub CLI ===
+gh version 2.46.0 (2025-12-13 Ubuntu 2.46.0-4)
+https://github.com/cli/cli/releases/tag/v2.46.0
+=== k6 ===
+k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)
+=== Prometheus ===
+NAME      	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART             	APP VERSION
+prometheus	monitoring	16      	2026-12-06 18:52:13.000713958 +0000 UTC	deployed	prometheus-29.35.0	v3.15.0

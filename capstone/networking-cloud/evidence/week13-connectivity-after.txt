@@ -1,0 +1,17 @@
+2026-12-06T18:53:59+00:00
+=== Authorized client to web ===
+{"status":"ok"}
+Exit code: 0
+=== Unauthorized client to web ===
+Connecting to web:8080 (10.43.229.24:8080)
+wget: can't connect to remote host (10.43.229.24): Connection refused
+command terminated with exit code 1
+Exit code: 1
+=== Unauthorized client to database ===
+Exit code: 1
+=== Authorized web to database ===
+Database connection successful
+=== VM host to web ===
+{"status":"ok"}
+
+HTTP status: 200
