@@ -1,0 +1,42 @@
+Mon Dec  7 12:03:43 AM UTC 2026
+inet4031-rebuild
+active
+# Edit this file to introduce tasks to be run by cron.
+#
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+#
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+#
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+#
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+#
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+#
+# For more information see the manual pages of crontab(5) and cron(8)
+#
+# m h  dom mon dow   command
+*/2 * * * * /home/roony/inet4031-week02/week-7/deploy.sh >> /home/roony/deploy.log 2>&1
+*/5 * * * * /home/roony/inet4031-week02/week-9/backup.sh >> /home/roony/backup.log 2>&1
+
+
+
+
+
+For more information on running Prometheus, visit:
+https://prometheus.io/
+2026-12-06 20:52:27 deployed 6724f9d
+2026-12-07 00:00:02 up to date at 6724f9d
+2026-12-07 00:02:02 up to date at 6724f9d
+2026-12-07 00:00:02 backed up db-20261207-000002.dump (4.0K, 1 table(s)), keeping the newest 12
+total 8.0K
+-rw------- 1 roony roony 2.9K Dec  6 23:59 db-20261206-235900.dump
+-rw------- 1 roony roony 2.9K Dec  7 00:00 db-20261207-000002.dump

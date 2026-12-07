@@ -1,0 +1,39 @@
+Sun Dec  6 08:54:07 PM UTC 2026
+inet4031-rebuild
+NAME               STATUS   ROLES           AGE   VERSION
+inet4031-rebuild   Ready    control-plane   15m   v1.36.5+k3s1
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+db            1/1     1            1           4m34s
+db-exporter   1/1     1            1           3m18s
+web           1/1     1            1           3m18s
+NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+db-68dc786d-vhdnl              1/1     Running   0          4m34s   10.42.0.10   inet4031-rebuild   <none>           <none>
+db-exporter-5bd684db7b-fz9ph   1/1     Running   0          3m18s   10.42.0.11   inet4031-rebuild   <none>           <none>
+web-6fd95444b5-882p6           1/1     Running   0          3m18s   10.42.0.12   inet4031-rebuild   <none>           <none>
+NAME          TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+db            ClusterIP   10.43.82.195   <none>        5432/TCP   4m34s
+db-exporter   ClusterIP   10.43.43.123   <none>        9187/TCP   4m34s
+kubernetes    ClusterIP   10.43.0.1      <none>        443/TCP    15m
+web           ClusterIP   10.43.139.47   <none>        8080/TCP   4m34s
+NAME                                          REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/web-hpa   Deployment/web   cpu: 18%/50%   1         3         1          3m3s
+
+NAME                                 MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/web-pdb   1               N/A               0                     4m34s
+NAME          POD-SELECTOR   AGE
+db-clients    app=db         4m35s
+web-clients   app=web        4m35s
+NAME      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+db-data   Bound    pvc-16cfe257-9b36-46cb-b9e9-7d98a320458f   1Gi        RWO            local-path     <unset>                 4m35s
+NAME                                             READY   STATUS    RESTARTS   AGE
+prometheus-kube-state-metrics-86f6b846bf-v6zxk   1/1     Running   0          2m44s
+prometheus-prometheus-node-exporter-jcf2w        1/1     Running   0          2m44s
+prometheus-server-6944b769c9-jkvz2               2/2     Running   0          2m44s
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       1.3Gi       120Mi        21Mi       2.7Gi       2.5Gi
+Swap:          3.8Gi       524Ki       3.8Gi
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   38G  9.8G   26G  28% /
+{"status":"ok"}
+
+HTTP status: 200
