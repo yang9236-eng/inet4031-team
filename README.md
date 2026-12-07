@@ -115,3 +115,23 @@ Run the network regression test:
 - [Week 12 Results](capstone/networking-cloud/WEEK12-RESULTS.md)
 - [Final QA Report](docs/qa-report-final.md)
 - [Test Evidence](capstone/networking-cloud/evidence/)
+
+## Independent Rebuild Results
+
+The capstone infrastructure was successfully recreated
+on a fresh Ubuntu 24.04.5 LTS VirtualBox VM.
+
+- All 13 OpenTofu resources created successfully.
+- Kubernetes node Ready.
+- HPA, PDB, and NetworkPolicies verified.
+- Application health returned HTTP 200.
+- 3,301 HTTP requests completed with zero failures.
+- p95 health endpoint latency: 1.97 ms.
+- Deployment and backup automation verified.
+
+### Rebuild Documentation
+
+- [Rebuild Gaps and Results](capstone/networking-cloud/REBUILD-GAPS.md)
+- [Rebuild Tool Versions](capstone/networking-cloud/evidence/rebuild-tool-versions.txt)
+- [Rebuild Performance Evidence](capstone/networking-cloud/evidence/rebuild-k6.txt)
+- [Rebuild Automation Evidence](capstone/networking-cloud/evidence/rebuild-automation.txt)

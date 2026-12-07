@@ -228,7 +228,7 @@ and the k6 thresholds pass.
 - Local OpenTofu state contains sensitive information.
 - Local backups must be copied off the VM for recovery.
 - NetworkPolicies do not replace application authentication.
-- Independent rebuild verification is pending.
+- Independent rebuild verification passed on December 6, 2026.
 
 ## 12. Detailed Rebuild Commands
 
@@ -321,3 +321,86 @@ Run the following once from the repository root:
 Application data is not restored by cloning Git.
 If historical data is required, follow the Week 9
 backup and restore instructions using an off-VM backup.
+
+## 13. Verified Fresh VM Installation
+
+The independent rebuild was tested using Ubuntu 24.04.5 LTS,
+4 GB of RAM, and a 40.5 GB virtual disk.
+
+### Install system dependencies
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y git gh curl wget unzip jq docker.io cron ca-certificates gnupg openssl
+sudo systemctl enable --now docker cron
+sudo usermod -aG docker "$USER"
+```
+
+Log out and reconnect before using Docker.
+
+### Install k3s
+
+```bash
+curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="v1.36.5+k3s1" sh -
+```
+
+Configure Kubernetes access using Section 12.
+
+### Install OpenTofu
+
+```bash
+curl --proto '=https' --tlsv1.2 -fsSL https://get.opentofu.org/install-opentofu.sh -o install-opentofu.sh
+chmod +x install-opentofu.sh
+./install-opentofu.sh --install-method deb
+```
+
+### Install Helm
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 -o get_helm.sh
+chmod 700 get_helm.sh
+./get_helm.sh
+```
+
+### Install k6
+
+```bash
+curl -fsSL https://dl.k6.io/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg
+sudo chmod 644 /usr/share/keyrings/k6-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+sudo apt update
+sudo apt install -y k6
+```
+
+### GitHub authentication
+
+If GitHub CLI cannot open a browser, open
+https://github.com/login/device on the Windows host
+and complete device authentication.
+
+### Application credentials
+
+Generate separate secure values for the database password
+and Flask secret key using:
+
+```bash
+openssl rand -hex 32
+```
+
+Enter the generated values in terraform.tfvars.
+Do not commit or share these credentials.
+
+### Rebuild verification
+
+Continue with Section 12 to build the image, deploy
+the infrastructure, and configure scheduled operations.
+
+The independent rebuild passed with 3,301 HTTP requests,
+55.01 requests per second, 1.97 ms p95 latency,
+zero failed requests, and zero dropped iterations.
+
+Both deployment and backup cron jobs were verified.
+
+See REBUILD-GAPS.md and evidence/rebuild-tool-versions.txt
+for additional details.

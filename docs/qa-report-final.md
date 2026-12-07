@@ -15,7 +15,7 @@ Application: Harborlight Logistics Status Tracker
 | NetworkPolicy | Unauthorized web access was blocked after deployment. Authorized clients and web-to-database connections remained functional. | PASS |
 | Memory budget | Two additional web replicas require 512 MiB in configured limits. Including three temporary debug pods gives 704 MiB, below 768 MiB. | PASS |
 | Regression testing | 3,301 health requests completed at 55.01 requests/sec with zero failures and zero dropped iterations. | PASS |
-| Fresh VM rebuild | Awaiting independent rebuild and verification. | PENDING |
+| Fresh VM rebuild | All 13 resources recreated, HTTP 200 verified, and 60-second k6 test passed. | PASS |
 
 ## Performance Results
 
@@ -104,4 +104,4 @@ failure and rollout drill, automatically scaled under
 load, and successfully restricted unauthorized network
 traffic while remaining within the memory budget.
 
-Independent VM rebuild verification remains pending.
+Independent VM rebuild verification passed on December 6, 2026.
